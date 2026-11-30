@@ -1,0 +1,18 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 20px;
+  box-sizing: border-box;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 430px;
+}
+
+.app-content h1 {
+  text-align: center;
+  margin: 0 0 24px;
+}
