@@ -1,0 +1,133 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.booking-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 40px;
+  background: #d3eeee;
+  border: 1px solid #b0d7dc;
+  border-radius: 20px;
+  box-shadow: 0 16px 45px rgba(27, 68, 87, 0.12);
+}
+
+.event-details {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #afd3d5;
+}
+
+.event-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  background: #d8f6e5;
+  color: #197448;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.event-details h1 {
+  margin: 20px 0;
+  color: #164b8e;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.event-info {
+  margin: 12px 0;
+  color: #285d78;
+  font-size: 16px;
+}
+
+.seat-selector h2 {
+  margin: 26px 0 20px;
+  color: #164b8e;
+  font-size: 18px;
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.seat {
+  min-width: 0;
+  padding: 12px 0;
+  border: 1px solid #9ab8c0;
+  border-radius: 8px;
+  background: #f5fbfb;
+  color: #24455a;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.seat:hover {
+  border-color: #247cb4;
+  background: #e4f2ff;
+}
+
+.seat.selected {
+  background: #8bd3a9;
+  border-color: #2b9d65;
+  color: #15583b;
+}
+
+.seat:focus-visible {
+  outline: 3px solid #247cb4;
+  outline-offset: 3px;
+}
+
+.selected-info {
+  margin-top: 26px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+}
+
+.selected-info span {
+  color: #51768b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.selected-info p {
+  margin: 8px 0 0;
+  color: #164b8e;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  #root {
+    padding: 14px;
+  }
+
+  .booking-card {
+    padding: 24px 16px;
+  }
+
+  .event-details h1 {
+    font-size: 26px;
+  }
+
+  .seats-grid {
+    gap: 5px;
+  }
+
+  .seat {
+    padding: 11px 0;
+    font-size: 12px;
+  }
+}
