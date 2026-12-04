@@ -1,6 +1,6 @@
 .header {
-  background: #ffffff;
-  border-bottom: 1px solid #e5eaf2;
+  background: #172554;
+  border-bottom: 1px solid #253b78;
 }
 
 .container {
@@ -15,7 +15,7 @@
 }
 
 .logo {
-  color: #172554;
+  color: #ffffff;
   font-size: 25px;
   font-weight: 800;
   text-decoration: none;
@@ -33,7 +33,7 @@
 }
 
 .nav a {
-  color: #475569;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -41,7 +41,7 @@
 }
 
 .nav a:hover {
-  color: #2563eb;
+  color: #93c5fd;
 }
 
 @media (max-width: 480px) {
