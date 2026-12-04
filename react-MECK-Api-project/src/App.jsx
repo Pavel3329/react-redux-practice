@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { getPosts, createPost, deletePost } from "./api/postsApi";
+import Header from "./components/header";
 import PostList from "./components/postList";
 import PostForm from "./components/postForm";
+import styles from "./App.module.css";
 
 function App() {
   const [posts, setPosts] = useState([]);
@@ -48,22 +50,34 @@ function App() {
   };
 
   return (
-    <main>
-      <h1>MECK Posts</h1>
-      <h2>Список публикаций</h2>
+    <>
+      <Header />
 
-      {loading ? (
-        <p>Загрузка публикаций...</p>
-      ) : error ? (
-        <p role="alert">{error}</p>
-      ) : (
-        <>
-          <PostList posts={posts} />
-          <PostForm onCreatePost={handleCreatePost} />
-          <PostList posts={posts} onDeletePost={handleDeletePost} />
-        </>
-      )}
-    </main>
+      <main className={styles.main}>
+        <div className={styles.intro}>
+          <h1>Публикации сообщества</h1>
+          <p>Делитесь идеями, мыслями и новостями.</p>
+        </div>
+
+        <div className={styles.layout}>
+          <section id="posts" className={styles.posts}>
+            <h2>Список публикаций</h2>
+
+            {loading ? (
+              <p>Загрузка публикаций...</p>
+            ) : error ? (
+              <p role="alert">{error}</p>
+            ) : (
+              <PostList posts={posts} onDeletePost={handleDeletePost} />
+            )}
+          </section>
+
+          <aside id="create" className={styles.sidebar}>
+            <PostForm onCreatePost={handleCreatePost} />
+          </aside>
+        </div>
+      </main>
+    </>
   );
 }
 
