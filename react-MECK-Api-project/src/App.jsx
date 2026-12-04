@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getPosts } from "./api/postsApi";
+import { getPosts, createPost, deletePost } from "./api/postsApi";
 import PostList from "./components/postList";
 import PostForm from "./components/postForm";
 
@@ -24,7 +24,27 @@ function App() {
   }, []);
 
   const handleCreatePost = async (data) => {
-    console.log("Данные формы:", data);
+    try {
+      await createPost(data);
+
+      const updatedPosts = await getPosts();
+      setPosts(updatedPosts);
+    } catch (error) {
+      console.error("Ошибка создания публикации:", error);
+      setError("Не удалось создать публикацию");
+    }
+  };
+
+  const handleDeletePost = async (id) => {
+    try {
+      await deletePost(id);
+
+      const updatedPosts = await getPosts();
+      setPosts(updatedPosts);
+    } catch (error) {
+      console.error("Ошибка удаления публикации:", error);
+      setError("Не удалось удалить публикацию");
+    }
   };
 
   return (
@@ -40,6 +60,7 @@ function App() {
         <>
           <PostList posts={posts} />
           <PostForm onCreatePost={handleCreatePost} />
+          <PostList posts={posts} onDeletePost={handleDeletePost} />
         </>
       )}
     </main>

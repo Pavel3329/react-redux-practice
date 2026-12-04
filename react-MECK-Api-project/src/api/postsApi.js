@@ -5,8 +5,8 @@ export const getPosts = async () => {
   return response.data;
 };
 
-export const createPost = async (postData) => {
-  const response = await axiosClient.post("/posts", postData);
+export const createPost = async (data) => {
+  const response = await axiosClient.post("/posts", data);
   return response.data;
 };
 

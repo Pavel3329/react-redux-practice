@@ -1,16 +1,16 @@
 import Post from "../post";
 
-function PostList({ posts }) {
+function PostList({ posts, onDeletePost }) {
   if (posts.length === 0) {
     return <p>Публикаций пока нет.</p>;
   }
 
   return (
-    <div>
+    <section>
       {posts.map((post) => (
-        <Post key={post.id} post={post} />
+        <Post key={post.id} post={post} onDeletePost={onDeletePost} />
       ))}
-    </div>
+    </section>
   );
 }
 
