@@ -1,16 +1,22 @@
 import Post from "../post";
+import styles from "./styles.module.css";
 
 function PostList({ posts, onDeletePost }) {
   if (posts.length === 0) {
-    return <p>Публикаций пока нет.</p>;
+    return (
+      <div className={styles.empty}>
+        <p>Публикаций пока нет.</p>
+        <span>Создайте первую публикацию!</span>
+      </div>
+    );
   }
 
   return (
-    <section>
+    <div className={styles.list}>
       {posts.map((post) => (
         <Post key={post.id} post={post} onDeletePost={onDeletePost} />
       ))}
-    </section>
+    </div>
   );
 }
 

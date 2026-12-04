@@ -1,13 +1,31 @@
+import styles from "./styles.module.css";
+
 function Post({ post, onDeletePost }) {
   return (
-    <article>
-      <h3>{post.title}</h3>
-      <p>{post.text}</p>
-      <small>ID публикации: {post.id}</small>
+    <article className={styles.card}>
+      <div className={styles.header}>
+        <div className={styles.avatar} aria-hidden="true">
+          M
+        </div>
 
-      <button type="button" onClick={() => onDeletePost(post.id)}>
-        Удалить
-      </button>
+        <div className={styles.author}>
+          <span className={styles.authorName}>MECK Community</span>
+          <span className={styles.postId}>Публикация #{post.id}</span>
+        </div>
+      </div>
+
+      <h3 className={styles.title}>{post.title}</h3>
+      <p className={styles.text}>{post.text}</p>
+
+      <div className={styles.footer}>
+        <button
+          className={styles.deleteButton}
+          type="button"
+          onClick={() => onDeletePost(post.id)}
+        >
+          Удалить публикацию
+        </button>
+      </div>
     </article>
   );
 }
