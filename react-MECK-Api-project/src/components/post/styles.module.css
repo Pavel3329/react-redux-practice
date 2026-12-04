@@ -92,18 +92,33 @@
   background: #fee2e2;
 }
 
-@media (max-width: 480px) {
+@media (min-width: 481px) and (max-width: 768px) {
   .card {
-    gap: 10px;
-    padding: 16px;
+    gap: 14px;
+    padding: 20px;
   }
 
   .brand {
-    flex-basis: 65px;
+    flex-basis: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .brand {
+    flex-basis: 55px;
   }
 
   .divider {
     margin: 12px 0;
+  }
+
+  .top {
+    gap: 6px;
   }
 
   .top h3 {
