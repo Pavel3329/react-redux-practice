@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPosts } from "./api/postsApi";
 import PostList from "./components/postList";
+import PostForm from "./components/postForm";
 
 function App() {
   const [posts, setPosts] = useState([]);
@@ -22,6 +23,10 @@ function App() {
     loadPosts();
   }, []);
 
+  const handleCreatePost = async (data) => {
+    console.log("Данные формы:", data);
+  };
+
   return (
     <main>
       <h1>MECK Posts</h1>
@@ -32,7 +37,10 @@ function App() {
       ) : error ? (
         <p role="alert">{error}</p>
       ) : (
-        <PostList posts={posts} />
+        <>
+          <PostList posts={posts} />
+          <PostForm onCreatePost={handleCreatePost} />
+        </>
       )}
     </main>
   );
