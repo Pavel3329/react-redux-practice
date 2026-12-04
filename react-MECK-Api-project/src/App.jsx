@@ -63,13 +63,17 @@ function App() {
           <section id="posts" className={styles.posts}>
             <h2>Список публикаций</h2>
 
-            {loading ? (
-              <p>Загрузка публикаций...</p>
-            ) : error ? (
-              <p role="alert">{error}</p>
-            ) : (
-              <PostList posts={posts} onDeletePost={handleDeletePost} />
-            )}
+            <div className={styles.postScroll}>
+              {loading ? (
+                <p>Загрузка публикаций...</p>
+              ) : error ? (
+                <p role="alert">{error}</p>
+              ) : (
+                <div className={styles.postScroll}>
+                  <PostList posts={posts} onDeletePost={handleDeletePost} />
+                </div>
+              )}
+            </div>
           </section>
 
           <aside id="create" className={styles.sidebar}>

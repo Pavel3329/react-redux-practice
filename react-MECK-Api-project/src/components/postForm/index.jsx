@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import styles from "./styles.module.css";
 
 function PostForm({ onCreatePost }) {
   const {
@@ -13,24 +14,28 @@ function PostForm({ onCreatePost }) {
     },
   });
 
-  //   сначала успешное создание публикации, потом очистка формы
   const onSubmit = async (data) => {
     await onCreatePost(data);
     reset();
   };
 
   return (
-    <section>
-      <h2>Написать пост</h2>
+    <section className={styles.card} id="create">
+      <div className={styles.heading}>
+        <h2>Написать пост</h2>
+        <p>Поделитесь своими мыслями с сообществом.</p>
+      </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div>
+      <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+        <div className={styles.field}>
           <label htmlFor="title">Заголовок</label>
 
           <input
             id="title"
             type="text"
-            placeholder="Введите заголовок"
+            className={styles.input}
+            placeholder="О чём ваша публикация?"
+            aria-invalid={Boolean(errors.title)}
             {...register("title", {
               required: "Введите заголовок",
               minLength: {
@@ -40,15 +45,22 @@ function PostForm({ onCreatePost }) {
             })}
           />
 
-          {errors.title && <p role="alert">{errors.title.message}</p>}
+          {errors.title && (
+            <p className={styles.error} role="alert">
+              {errors.title.message}
+            </p>
+          )}
         </div>
 
-        <div>
+        <div className={styles.field}>
           <label htmlFor="text">Текст публикации</label>
 
           <textarea
             id="text"
-            placeholder="Введите текст..."
+            className={styles.textarea}
+            placeholder="Расскажите что-нибудь интересное..."
+            rows={6}
+            aria-invalid={Boolean(errors.text)}
             {...register("text", {
               required: "Введите текст публикации",
               minLength: {
@@ -58,11 +70,19 @@ function PostForm({ onCreatePost }) {
             })}
           />
 
-          {errors.text && <p role="alert">{errors.text.message}</p>}
+          {errors.text && (
+            <p className={styles.error} role="alert">
+              {errors.text.message}
+            </p>
+          )}
         </div>
 
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Публикация..." : "Опубликовать"}
+        <button
+          className={styles.submitButton}
+          type="submit"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Публикация..." : "Опубликовать пост"}
         </button>
       </form>
     </section>

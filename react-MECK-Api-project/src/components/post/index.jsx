@@ -1,30 +1,28 @@
+import logo from "../../assets/meck-logo.svg";
 import styles from "./styles.module.css";
 
 function Post({ post, onDeletePost }) {
   return (
     <article className={styles.card}>
-      <div className={styles.header}>
-        <div className={styles.avatar} aria-hidden="true">
-          M
-        </div>
-
-        <div className={styles.author}>
-          <span className={styles.authorName}>MECK Community</span>
-          <span className={styles.postId}>Публикация #{post.id}</span>
-        </div>
+      <div className={styles.brand}>
+        <img src={logo} alt="MECK" />
       </div>
 
-      <h3 className={styles.title}>{post.title}</h3>
-      <p className={styles.text}>{post.text}</p>
+      <div className={styles.divider} />
 
-      <div className={styles.footer}>
-        <button
-          className={styles.deleteButton}
-          type="button"
-          onClick={() => onDeletePost(post.id)}
-        >
-          Удалить публикацию
-        </button>
+      <div className={styles.content}>
+        <div className={styles.top}>
+          <h3>{post.title}</h3>
+          <span className={styles.number}>№ {post.id}</span>
+        </div>
+
+        <p className={styles.text}>{post.text}</p>
+
+        <div className={styles.actions}>
+          <button type="button" onClick={() => onDeletePost(post.id)}>
+            Удалить
+          </button>
+        </div>
       </div>
     </article>
   );

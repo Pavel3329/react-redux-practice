@@ -6,6 +6,7 @@
 
 .intro {
   margin-bottom: 40px;
+  text-align: center;
 }
 
 .intro h1 {
@@ -24,27 +25,56 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   align-items: start;
-  gap: 32px;
+  gap: 30px;
 }
 
 .posts,
 .sidebar {
   min-width: 0;
+  height: 520px;
+  box-sizing: border-box;
+  background: #edf3ff;
+  border: 1px solid #d9e5f5;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+}
+
+.posts {
+  height: 600px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: hidden;
 }
 
 .posts h2 {
-  margin: 0 0 24px;
+  flex-shrink: 0;
+  margin: 4px 0 0;
   color: #1e293b;
   font-size: 23px;
+  text-align: center;
+}
+
+.postScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 6px 2px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #b7c9e6 transparent;
 }
 
 .sidebar {
-  background: #ffffff;
-  border: 1px solid #e5eaf2;
-  border-radius: 16px;
-  padding: 24px;
+  min-width: 0;
+  align-self: start;
+  background: #edf3ff;
+  border: 1px solid #dbe5f5;
+  border-radius: 18px;
+  padding: 16px;
   box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
 }
 
@@ -56,6 +86,16 @@
   .main {
     padding-top: 32px;
   }
+
+  .posts,
+  .sidebar {
+    height: auto;
+  }
+
+  .postScroll,
+  .sidebar {
+    overflow: visible;
+  }
 }
 
 @media (max-width: 480px) {
@@ -63,7 +103,8 @@
     width: calc(100% - 32px);
   }
 
+  .posts,
   .sidebar {
-    padding: 18px;
+    padding: 14px;
   }
 }
