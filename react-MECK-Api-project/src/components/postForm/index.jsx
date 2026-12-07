@@ -15,8 +15,12 @@ function PostForm({ onCreatePost }) {
   });
 
   const onSubmit = async (data) => {
-    await onCreatePost(data);
-    reset();
+    try {
+      await onCreatePost(data);
+      reset();
+    } catch {
+      // App показывает ошибку; сохраняем введённый текст для повторной отправки.
+    }
   };
 
   return (
@@ -90,6 +94,8 @@ function PostForm({ onCreatePost }) {
 }
 
 export default PostForm;
+
+// PostForm: собирает данные, валидирует ввод и передаёт данные в App через callback, -Не хранит список публикаций.
 
 // useForm()	Управляет состоянием формы
 // register()	Регистрирует поля и правила валидации

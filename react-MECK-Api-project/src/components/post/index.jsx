@@ -29,3 +29,5 @@ function Post({ post, onDeletePost }) {
 }
 
 export default Post;
+
+// Post: отображает публикацию и передаёт её ID для удаления.

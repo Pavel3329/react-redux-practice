@@ -14,8 +14,8 @@ export const deletePost = async (id) => {
   await axiosClient.delete(`/posts/${id}`);
 };
 
+// API-слой: изолирует HTTP-запросы от React-компонентов.
+
 // getPosts()	GET	Получить публикации
 // createPost(postData)	POST	Создать публикацию
 // deletePost(id)	DELETE	Удалить публикацию
-
-// postData впоследствии будет объектом { title, text }.

@@ -7,10 +7,8 @@ const axiosClient = axios.create({
 
 export default axiosClient;
 
+// Настраивает соединение с MockAPI
+
 // axios.create() создаёт отдельный экземпляр Axios с общими настройками.
-
 // baseURL — адрес нашего MockAPI, чтобы не повторять его в каждом запросе.
-
 // timeout: 10000 — ограничение ожидания ответа до 10 секунд.
-
-// export default — позволяет импортировать этот клиент в другие файлы.

@@ -21,3 +21,5 @@ function PostList({ posts, onDeletePost }) {
 }
 
 export default PostList;
+
+// PostList и Post отображают данные, полученные через props,  -PostList: преобразует массив публикаций в компоненты Post.
