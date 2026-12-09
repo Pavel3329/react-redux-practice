@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { users } from "../data/users";
+import styles from "./Pages.module.css";
 
 function UserProfile() {
   const { userId } = useParams();
@@ -7,22 +8,34 @@ function UserProfile() {
   //   Number(userId) Параметры URL всегда приходят строками, а наши id в массиве — числа.
   const user = users.find((user) => user.id === Number(userId));
 
+  console.log(userId);
+
   if (!user) {
     return (
-      <main>
-        <h1>User not found</h1>
-        <Link to="/users">Back to users</Link>
+      <main className={styles.container}>
+        <h1 className={styles.title}>User not found</h1>
+        <Link to="/users" className={styles.button}>
+          Back to users
+        </Link>
       </main>
     );
   }
 
   return (
-    <main>
-      <h1>{user.name}</h1>
-      <p>Age: {user.age}</p>
-      <p>Bio: {user.bio}</p>
+    <main className={styles.container}>
+      <div className={styles.profile}>
+        <div className={styles.avatar}>{user.name.charAt(0)}</div>
 
-      <Link to="/users">Back to users</Link>
+        <h1 className={styles.title}>{user.name}</h1>
+
+        <p className={styles.description}>Age: {user.age}</p>
+
+        <p className={styles.description}>{user.bio}</p>
+
+        <Link to="/users" className={styles.button}>
+          Back to users
+        </Link>
+      </div>
     </main>
   );
 }
@@ -34,3 +47,4 @@ export default UserProfile;
 
 // useParams() — хук получения параметров URL, (предоставляет информацию из URL..)
 // (React Router извлекает из URL значение:)
+// (отвечает на вопрос: «Какие значения подставлены в динамические части)

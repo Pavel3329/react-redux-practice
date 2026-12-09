@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -7,15 +7,16 @@ import UserProfile from "./pages/UserProfile";
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/users" element={<Users />} />
-        <Route path="/user/:userId" element={<UserProfile />} />
+        <Route path="/user/:userId" element={<UserProfile />} />{" "}
+        {/* // : -динамический параметр. */}
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }
 
