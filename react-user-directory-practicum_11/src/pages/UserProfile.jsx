@@ -30,5 +30,7 @@ function UserProfile() {
 export default UserProfile;
 
 // UserProfile.jsx — вся логика динамического маршрута:
-
 // Для поиска пользователя нам не нужен useState или useEffect. Данные уже доступны локально.
+
+// useParams() — хук получения параметров URL, (предоставляет информацию из URL..)
+// (React Router извлекает из URL значение:)
