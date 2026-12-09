@@ -1,8 +1,22 @@
-// import { useState } from "react";
-import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Users from "./pages/Users";
+import UserProfile from "./pages/UserProfile";
 
 function App() {
-  return <></>;
+  return (
+    <BrowserRouter>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/users" element={<Users />} />
+        <Route path="/user/:userId" element={<UserProfile />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
