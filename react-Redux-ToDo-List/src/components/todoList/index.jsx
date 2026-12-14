@@ -1,26 +1,21 @@
 import { useSelector } from "react-redux";
+import TodoItem from "../todoItem";
+import styles from "./styles.module.css";
 
 function TodoList() {
   // useSelector() — хук из react-redux. -Он получает доступ к Store через Provider.
-  //   state — текущее состояние, которое хранится в Store,   -- state.todos — массив задач из этого состояния.
+  //   state — текущее состояние, которое хранится в Store,   -- state.todos — TodoList читает массив задач из Store.
   const todos = useSelector((state) => state.todos);
 
   //   Когда массив state.todos изменяется, -useSelector() обнаруживает изменение выбранного значения и повторно рендерит TodoList.
 
   return (
-    <section>
-      <h2>Tasks</h2>
-
-      {todos.length === 0 ? (
-        <p>No tasks yet</p>
-      ) : (
-        <ul>
-          {todos.map((todo) => (
-            <li key={todo.id}>{todo.text}</li>
-          ))}
-        </ul>
-      )}
-    </section>
+    <ul className={styles.list}>
+      {todos.map((todo) => (
+        // TodoList передаёт одну конкретную задачу через props в TodoItem.
+        <TodoItem key={todo.id} todo={todo} />
+      ))}
+    </ul>
   );
 }
 
