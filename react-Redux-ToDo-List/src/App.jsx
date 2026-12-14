@@ -1,9 +1,14 @@
-// import { useState } from 'react'
+import { useEffect } from "react";
+import store from "./redux/store";
 
-import "./App.css";
+import { addTodoAction, removeAction, toggleAction } from "./redux/actions";
 
 function App() {
-  return <></>;
+  return (
+    <main>
+      <h1>Redux ToDo List</h1>
+    </main>
+  );
 }
 
 export default App;
