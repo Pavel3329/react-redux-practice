@@ -40,4 +40,5 @@ function TodoItem({ todo }) {
 
 export default TodoItem;
 
-// Компонент отдельной задачи
+// TodoItem — отображает одну задачу и позволяет изменить её статус или удалить.
+// TodoItem тоже получает метод dispatch.

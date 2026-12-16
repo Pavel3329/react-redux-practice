@@ -1,11 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+// именованный импорт. экспортирует компонент с именем Provider
 import { Provider } from "react-redux";
 
 import App from "./App.jsx";
 import store from "./redux/store";
-
-import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -15,4 +14,4 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   </React.StrictMode>,
 );
 
-// Подключим Provider, -Provider получает store
+// Подключаем Provider, -Provider получает store

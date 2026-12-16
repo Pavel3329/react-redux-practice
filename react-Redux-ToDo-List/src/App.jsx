@@ -2,10 +2,11 @@
 
 import TodoForm from "./components/todoForm";
 import TodoList from "./components/todoList";
+import "./App.css";
 
 function App() {
   return (
-    <main>
+    <main className="app">
       <h1>Redux ToDo List</h1>
 
       <TodoForm />
