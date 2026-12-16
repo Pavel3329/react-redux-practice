@@ -17,5 +17,4 @@ function App() {
 
 export default App;
 
-// useSelector()	Получаем нужные данные из состояния Store.
-// useDispatch()	Получаем метод dispatch объекта Store, через который отправляем action.
+// App.jsx	Собирает компоненты

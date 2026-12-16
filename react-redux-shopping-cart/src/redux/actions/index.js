@@ -18,3 +18,5 @@ export const updateCartQuantity = (id, quantity) => {
     payload: { id, quantity },
   };
 };
+
+// actions  -Создаёт объекты действий

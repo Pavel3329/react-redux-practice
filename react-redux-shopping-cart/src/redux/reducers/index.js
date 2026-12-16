@@ -52,3 +52,5 @@ const cartReducer = (state = initialState, action) => {
 };
 
 export default cartReducer;
+
+// reducers  -Рассчитывает новое состояние

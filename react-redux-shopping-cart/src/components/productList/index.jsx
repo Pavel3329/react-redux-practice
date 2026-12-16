@@ -30,3 +30,5 @@ function ProductList() {
 }
 
 export default ProductList;
+
+// ProductList	Получает товары и инициирует добавление

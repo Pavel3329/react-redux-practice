@@ -38,3 +38,5 @@ function CartItem({ item }) {
 }
 
 export default CartItem;
+
+// CartItem	Отображает отдельную позицию

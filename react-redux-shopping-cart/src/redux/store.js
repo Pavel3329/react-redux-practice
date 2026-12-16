@@ -4,3 +4,5 @@ import cartReducer from "./reducers";
 const store = createStore(cartReducer);
 
 export default store;
+
+// store.js	Создаёт Redux Store

@@ -30,3 +30,5 @@ function Cart() {
 }
 
 export default Cart;
+
+// Cart	Получает содержимое корзины
