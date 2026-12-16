@@ -1,5 +1,6 @@
 import { useDispatch } from "react-redux";
 import { removeFromCart, updateCartQuantity } from "../../redux/actions";
+import styles from "./styles.module.css";
 
 function CartItem({ item }) {
   const dispatch = useDispatch();
@@ -13,18 +14,25 @@ function CartItem({ item }) {
   };
 
   return (
-    <div>
-      <span>{item.name}</span>
-      <span>${item.price.toFixed(2)}</span>
-
+    <div className={styles.item}>
+      <div className={styles.info}>
+        <span className={styles.name}>{item.name}</span>
+        <span className={styles.price}>${item.price.toFixed(2)}</span>
+      </div>
       <input
+        className={styles.quantity}
         type="number"
         value={item.quantity}
         min={1}
         onChange={handleQuantityChange}
       />
 
-      <button onClick={() => dispatch(removeFromCart(item.id))}>Remove</button>
+      <button
+        className={styles.remove}
+        onClick={() => dispatch(removeFromCart(item.id))}
+      >
+        Remove
+      </button>
     </div>
   );
 }

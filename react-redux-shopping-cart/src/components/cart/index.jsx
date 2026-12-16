@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux";
 import CartItem from "../cartItem";
+import styles from "./styles.module.css";
 
 function Cart() {
   const cart = useSelector((state) => state.cart);
@@ -10,19 +11,19 @@ function Cart() {
   );
 
   return (
-    <div>
-      <h2>Cart</h2>
+    <div className={styles.container}>
+      <h2 className={styles.title}>Cart</h2>
 
       {cart.length === 0 ? (
-        <p>Your cart is empty</p>
+        <p className={styles.empty}>Your cart is empty</p>
       ) : (
-        <>
+        <div className={styles.items}>
           {cart.map((item) => {
             return <CartItem key={item.id} item={item} />;
           })}
 
-          <div>Total: ${totalPrice.toFixed(2)}</div>
-        </>
+          <div className={styles.total}>Total: ${totalPrice.toFixed(2)}</div>
+        </div>
       )}
     </div>
   );

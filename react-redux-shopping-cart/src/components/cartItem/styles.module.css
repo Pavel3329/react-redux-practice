@@ -1,0 +1,49 @@
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  background: #f8f9fc;
+  border: 1px solid #e8ebf1;
+  border-radius: 9px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 110px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.price {
+  color: #667085;
+  font-size: 14px;
+}
+
+.quantity {
+  width: 75px;
+  padding: 8px;
+  border: 1px solid #d5dae3;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.remove {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #e5484d;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.remove:hover {
+  background: #c52e36;
+}

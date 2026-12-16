@@ -1,0 +1,54 @@
+.container {
+  margin-bottom: 36px;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: 24px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgb(30 45 70 / 5%);
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price {
+  color: #667085;
+  font-size: 17px;
+}
+
+.button {
+  margin-top: auto;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #2864dc;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: #174bb5;
+}
