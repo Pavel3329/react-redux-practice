@@ -1,4 +1,4 @@
-import { ADD_NOTE } from "../actions";
+import { ADD_NOTE, DELETE_NOTE } from "../actions";
 
 const initialState = {
   notes: [],
@@ -10,6 +10,12 @@ const noteReducer = (state = initialState, action) => {
       return {
         ...state,
         notes: [...state.notes, action.payload],
+      };
+
+    case DELETE_NOTE:
+      return {
+        ...state,
+        notes: state.notes.filter((note) => note.id !== action.payload),
       };
 
     default:
