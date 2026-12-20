@@ -1,34 +1,52 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addNote } from "../../redux/actions";
+import { addNote, updateNote } from "../../redux/actions";
 
-function NoteForm() {
-  const [title, setTitle] = useState("");
-  const [text, setText] = useState("");
+function NoteForm({ editingNote, onCancel }) {
+  //  ?.	 -Optional chaining — безопасное обращение к свойству
+  //                 ??	    -Nullish coalescing — запасное значение при null или undefined
+  const [title, setTitle] = useState(editingNote?.title ?? "");
+  const [text, setText] = useState(editingNote?.text ?? "");
+  // Если заметка выбрана, форма получает её существующий заголовок. Если нет, -пустую строку.
 
   const dispatch = useDispatch();
+
+  // определяет режим работы всей формы.
+  const isEditing = editingNote !== null;
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
     if (!title.trim() || !text.trim()) return;
 
-    const note = {
-      // встроенный браузерный API для генерации уникальных идентификаторов
-      id: crypto.randomUUID(),
-      title: title.trim(),
-      text: text.trim(),
-    };
+    if (isEditing) {
+      dispatch(
+        updateNote({
+          id: editingNote.id,
+          title: title.trim(),
+          text: text.trim(),
+        }),
+      );
 
-    dispatch(addNote(note));
+      onCancel();
+    } else {
+      dispatch(
+        addNote({
+          // встроенный браузерный API для генерации уникальных идентификаторов
+          id: crypto.randomUUID(),
+          title: title.trim(),
+          text: text.trim(),
+        }),
+      );
 
-    setTitle("");
-    setText("");
+      setTitle("");
+      setText("");
+    }
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Create a note</h2>
+      <h2>{isEditing ? "Edit note" : "Create a note"}</h2>
 
       <input
         type="text"
@@ -43,7 +61,13 @@ function NoteForm() {
         onChange={(event) => setText(event.target.value)}
       />
 
-      <button type="submit">Add note</button>
+      <button type="submit">{isEditing ? "Save changes" : "Add note"}</button>
+
+      {isEditing && (
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
+      )}
     </form>
   );
 }
@@ -54,5 +78,4 @@ export default NoteForm;
 // useState;     -   (title, text);
 // Redux Store   -       notes
 
-// Не нужно помещать абсолютно все состояния приложения в Redux.
 // Локальные данные формы вполне разумно хранить через useState, а готовые заметки, -в Redux.

@@ -14,3 +14,5 @@ function App() {
 }
 
 export default App;
+
+// В этом проекте мы объединяем несколько ранее изученных концепций: useState, props, callbacks, Lifting State Up, Redux и иммутабельность.

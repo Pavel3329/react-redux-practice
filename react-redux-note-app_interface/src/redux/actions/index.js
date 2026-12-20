@@ -15,3 +15,10 @@ export const deleteNote = (id) => {
     payload: id,
   };
 };
+
+export const updateNote = (note) => {
+  return {
+    type: UPDATE_NOTE,
+    payload: note,
+  };
+};
