@@ -1,19 +1,26 @@
 import { useSelector } from "react-redux";
 import NoteItem from "../noteItem";
+import styles from "./styles.module.css";
 
 function NoteList({ onEdit }) {
   const notes = useSelector((state) => state.notes);
 
   return (
-    <section>
-      <h2>Your notes</h2>
+    <section className={styles.container}>
+      <div className={styles.heading}>
+        <h2 className={styles.title}>Your notes</h2>
+
+        <span className={styles.count}>{notes.length} notes</span>
+      </div>
 
       {notes.length === 0 ? (
-        <p>No notes yet.</p>
+        <p className={styles.empty}>No notes yet.</p>
       ) : (
-        notes.map((note) => (
-          <NoteItem key={note.id} note={note} onEdit={onEdit} />
-        ))
+        <div className={styles.list}>
+          {notes.map((note) => (
+            <NoteItem key={note.id} note={note} onEdit={onEdit} />
+          ))}
+        </div>
       )}
     </section>
   );

@@ -1,12 +1,13 @@
 import { useState } from "react";
 import NoteForm from "../noteForm";
 import NoteList from "../noteList";
+import styles from "./styles.module.css";
 
 function Main() {
   const [editingNote, setEditingNote] = useState(null);
 
   return (
-    <main>
+    <main className={styles.main}>
       <NoteForm
         key={editingNote?.id ?? "new"}
         editingNote={editingNote}

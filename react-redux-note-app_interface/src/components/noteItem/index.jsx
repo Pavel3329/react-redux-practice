@@ -1,21 +1,33 @@
 import { useDispatch } from "react-redux";
 import { deleteNote } from "../../redux/actions";
+import styles from "./styles.module.css";
 
 function NoteItem({ note, onEdit }) {
   const dispatch = useDispatch();
 
   return (
-    <article>
-      <h3>{note.title}</h3>
-      <p>{note.text}</p>
+    <article className={styles.card}>
+      <h3 className={styles.title}>{note.title}</h3>
 
-      <button type="button" onClick={() => onEdit(note)}>
-        Edit
-      </button>
+      <p className={styles.text}>{note.text}</p>
 
-      <button type="button" onClick={() => dispatch(deleteNote(note.id))}>
-        Delete
-      </button>
+      <div className={styles.actions}>
+        <button
+          className={styles.editButton}
+          type="button"
+          onClick={() => onEdit(note)}
+        >
+          Edit
+        </button>
+
+        <button
+          className={styles.deleteButton}
+          type="button"
+          onClick={() => dispatch(deleteNote(note.id))}
+        >
+          Delete
+        </button>
+      </div>
     </article>
   );
 }

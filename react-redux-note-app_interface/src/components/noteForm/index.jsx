@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addNote, updateNote } from "../../redux/actions";
+import styles from "./styles.module.css";
 
 function NoteForm({ editingNote, onCancel }) {
   //  ?.	 -Optional chaining — безопасное обращение к свойству
@@ -45,10 +46,13 @@ function NoteForm({ editingNote, onCancel }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{isEditing ? "Edit note" : "Create a note"}</h2>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <h2 className={styles.title}>
+        {isEditing ? "Edit note" : "Create a note"}
+      </h2>
 
       <input
+        className={styles.input}
         type="text"
         placeholder="Note title"
         value={title}
@@ -56,18 +60,27 @@ function NoteForm({ editingNote, onCancel }) {
       />
 
       <textarea
+        className={styles.textarea}
         placeholder="Note text"
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
 
-      <button type="submit">{isEditing ? "Save changes" : "Add note"}</button>
-
-      {isEditing && (
-        <button type="button" onClick={onCancel}>
-          Cancel
+      <div className={styles.actions}>
+        <button className={styles.submitButton} type="submit">
+          {isEditing ? "Save changes" : "Add note"}
         </button>
-      )}
+
+        {isEditing && (
+          <button
+            className={styles.cancelButton}
+            type="button"
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }
