@@ -1,12 +1,13 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import { Provider } from "react-redux";
 import App from "./App.jsx";
+import store from "./redux/store";
+import "./index.css";
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode>
+  <Provider store={store}>
     <App />
-  </StrictMode>,
+  </Provider>,
 );
 
 // CRUD — аббревиатура четырёх основных операций:
@@ -31,7 +32,7 @@ createRoot(document.getElementById("root")).render(
 // Update	    UPDATE_NOTE	           PATCH /PUT	       UPDATE
 // Delete	    DELETE_NOTE	           DELETE	           DELETE
 
-// .................................................................
+// ...........................
 
 // Существуют задачи, которые не сводятся непосредственно к CRUD:
 
@@ -44,3 +45,15 @@ createRoot(document.getElementById("root")).render(
 // - Сложные вычисления и бизнес-алгоритмы.
 
 // Однако даже эти системы зачастую содержат множество CRUD-модулей.
+
+// .................................................................
+
+//  Между Frontend и Backend можно переиспользовать некоторые независимые JavaScript-модули:
+
+// - Функции валидации данных.
+// - Константы.
+// - Схемы данных.
+// - Вспомогательные функции.
+// - Независимую бизнес-логику.
+// - Функции преобразования данных.
+// .................................................

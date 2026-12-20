@@ -1,8 +1,16 @@
-// import { useState } from 'react'
+import Header from "./components/header";
+import Main from "./components/main";
+import Footer from "./components/footer";
 import "./App.css";
 
 function App() {
-  return <></>;
+  return (
+    <div className="app">
+      <Header />
+      <Main />
+      <Footer />
+    </div>
+  );
 }
 
 export default App;
